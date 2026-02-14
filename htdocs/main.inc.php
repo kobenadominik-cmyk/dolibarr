@@ -2140,10 +2140,12 @@ function top_menu($head, $title = '', $target = '', $disablejs = 0, $disablehead
 
 		print "\n".'<!-- Start top horizontal -->'."\n";
 
-		print '<header id="id-top" class="side-nav-vert'.(GETPOSTINT('dol_invisible_topmenu') ? ' hidden' : '').'">'; // dol_invisible_topmenu differs from dol_hide_topmenu: dol_invisible_topmenu means we output menu but we make it invisible.
+		$topbarclass = (getDolGlobalString('MAIN_MENU_SIDEBAR') ? ' id-top-sidebar' : '');
+		print '<header id="id-top" class="side-nav-vert'.(GETPOSTINT('dol_invisible_topmenu') ? ' hidden' : '').$topbarclass.'">'; // dol_invisible_topmenu differs from dol_hide_topmenu: dol_invisible_topmenu means we output menu but we make it invisible.
 
 		// Show menu entries
-		print '<div id="tmenu_tooltip'.(!getDolGlobalString('MAIN_MENU_INVERT') ? '' : 'invert').'" class="tmenu">'."\n";
+		$sidebarclass = (getDolGlobalString('MAIN_MENU_SIDEBAR') ? 'sidebar' : '');
+		print '<div id="tmenu_tooltip'.(!getDolGlobalString('MAIN_MENU_INVERT') ? '' : 'invert').'" class="tmenu '.$sidebarclass.'">'."\n";
 		// @phan-suppress-next-line PhanRedefinedClassReference
 		$menumanager->atarget = $target;
 		// @phan-suppress-next-line PhanRedefinedClassReference
@@ -3192,7 +3194,8 @@ function left_menu($menu_array_before, $helppagename = '', $notused = '', $menu_
 		// Instantiate hooks for external modules
 		$hookmanager->initHooks(array('leftblock'));
 
-		print "\n".'<!-- Begin side-nav id-left -->'."\n".'<div class="side-nav"><div id="id-left">'."\n";
+		$sidebarclass = (getDolGlobalString('MAIN_MENU_SIDEBAR') ? ' side-nav-sidebar' : '');
+		print "\n".'<!-- Begin side-nav id-left -->'."\n".'<div class="side-nav'.$sidebarclass.'"><div id="id-left">'."\n";
 		print "\n";
 
 		if (!is_object($form)) {

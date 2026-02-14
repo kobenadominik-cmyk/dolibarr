@@ -164,7 +164,15 @@ class MenuManager
 		require_once DOL_DOCUMENT_ROOT.'/core/class/menu.class.php';
 		$this->menu = new Menu();
 
-		if (!getDolGlobalString('MAIN_MENU_INVERT')) {
+		if (getDolGlobalString('MAIN_MENU_SIDEBAR')) {
+			if ($mode == 'top') {
+				return 0; // Suppress horizontal menu
+			}
+			if ($mode == 'left') {
+				print_eldy_menu($this->db, $this->atarget, $this->type_user, $this->tabMenu, $this->menu, 0, $mode);
+				print_left_eldy_menu($this->db, $this->menu_array, $this->menu_array_after, $this->tabMenu, $this->menu, 0, '', '', $moredata, $this->type_user);
+			}
+		} elseif (!getDolGlobalString('MAIN_MENU_INVERT')) {
 			if ($mode == 'top') {
 				print_eldy_menu($this->db, $this->atarget, $this->type_user, $this->tabMenu, $this->menu, 0, $mode);
 			}
