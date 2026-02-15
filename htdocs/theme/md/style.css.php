@@ -397,6 +397,9 @@ print 'nbtopmenuentries='.$nbtopmenuentries."\n";
 print '*/'."\n";
 
 $leftmenuwidth = 254;
+if (getDolGlobalString('MAIN_MENU_SIDEBAR')) {
+	$leftmenuwidth = 314;
+}
 
 ?>
 
@@ -2655,8 +2658,13 @@ td.showDragHandle {
 #id-left {
 	min-height: 100%;
 	position: relative;
-	width: 213px;
+	width: <?php echo (getDolGlobalString('MAIN_MENU_SIDEBAR') ? '310' : '213'); ?>px;
 	padding-top: 20px;
+	<?php if (getDolGlobalString('MAIN_MENU_SIDEBAR')) { ?>
+	display: flex;
+	flex-direction: row;
+	padding-top: 0;
+	<?php } ?>
 }
 #id-right {	/* This must stay id-right and not be replaced with echo $right */
 	width: 100%;
@@ -2693,6 +2701,10 @@ td.showDragHandle {
 <?php if (GETPOST('optioncss', 'aZ09') == 'print') { ?>
 	display: none;
 <?php } else { ?>
+	<?php if (getDolGlobalString('MAIN_MENU_SIDEBAR')) { ?>
+	display: flex !important;
+	flex-direction: row;
+	<?php } ?>
 	background: var(--colorbackvmenu1);
 	/* border-<?php echo $right; ?>: 1px solid rgba(0,0,0,0.2); */
 	box-shadow: 3px 0 6px <?php echo ($left == 'left' ? -2 : 2); ?>px #eee;
@@ -3330,7 +3342,7 @@ li.tmenu, li.tmenusel {
 	<?php print $minwidthtmenu ? 'min-width: '.$minwidthtmenu.'px;' : ''; ?>
 	text-align: center;
 	vertical-align: bottom;
-	<?php if (!getDolGlobalString('MAIN_MENU_INVERT')) { ?>
+	<?php if (!getDolGlobalString('MAIN_MENU_INVERT') && !getDolGlobalString('MAIN_MENU_SIDEBAR')) { ?>
 	float: <?php print $left; ?>;
 		<?php if (!$disableimages) { ?>
 	height: <?php print $heightmenu; ?>px;
@@ -3347,6 +3359,50 @@ li.tmenu, li.tmenusel {
 li.tmenu:hover {
 	opacity: .50; /* show only a slight shadow */
 }
+
+<?php if (getDolGlobalString('MAIN_MENU_SIDEBAR')) { ?>
+div.tmenudiv {
+    width: 70px;
+    background: #2b2b2b;
+    min-height: 100vh;
+    border-right: 1px solid #1a1a1a;
+}
+div.vmenu {
+    width: 240px;
+    background: var(--colorbackvmenu1);
+}
+li.tmenu, li.tmenusel {
+    width: 100%;
+    min-width: 100% !important;
+    height: 60px !important;
+}
+.topmenuimage {
+    padding-top: 10px;
+}
+.topmenuimage span {
+    font-size: 1.5em;
+    color: #fff;
+}
+li.tmenusel .topmenuimage span {
+    color: var(--colorbackhmenu1);
+}
+li.tmenusel {
+    background: #fff !important;
+}
+.tmenulabel {
+    display: none !important; /* Hide module text in sidebar mode */
+}
+.menulogocontainer {
+    padding: 10px 0;
+}
+.menulogocontainer img {
+    max-width: 50px !important;
+}
+.id-top-sidebar {
+    margin-left: 314px !important;
+    width: calc(100% - 314px) !important;
+}
+<?php } ?>
 
 .tmenuend .tmenuleft { width: 0px; }
 .tmenuend { display: none; }
